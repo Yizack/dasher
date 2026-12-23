@@ -8,6 +8,7 @@ export default defineEventHandler(async (event) => {
 
   await ensureTwitchExtension(event);
 
+  // TODO: Remove serve implementation when nuxthub supports nuxt 5
   const pathname = `dasher/${params.user}.json`;
 
   const arrayBuffer = await blob.driver.getArrayBuffer(pathname);

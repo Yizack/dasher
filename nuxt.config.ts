@@ -24,7 +24,7 @@ export default defineNuxtConfig({
 
   $production: {
     nitro: {
-      preset: "cloudflare-durable",
+      preset: "cloudflare_module",
       experimental: {
         websocket: true
       }

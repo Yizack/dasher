@@ -1,5 +1,23 @@
+import type { DurableObjectNamespace, DurableObjectState } from "@cloudflare/workers-types";
+import type { ServerRequest } from "nitro/types";
 import { createError, defineEventHandler, readValidatedBody } from "nuxt/server";
 import { getValidatedRouterParams } from "~~/server/utils/validate";
+
+const isServerRequest = (request: Request): request is ServerRequest => "runtime" in request;
+
+const isDurableObjectState = (value: unknown): value is Pick<DurableObjectState, "getWebSockets"> =>
+  typeof value === "object"
+  && value !== null
+  && "getWebSockets" in value
+  && typeof value.getWebSockets === "function";
+
+const isDurableObjectNamespace = (value: unknown): value is Pick<DurableObjectNamespace, "get" | "idFromName"> =>
+  typeof value === "object"
+  && value !== null
+  && "get" in value
+  && typeof value.get === "function"
+  && "idFromName" in value
+  && typeof value.idFromName === "function";
 
 export default defineEventHandler(async (event) => {
   const body = await readValidatedBody(event, z.object({
@@ -32,12 +50,13 @@ export default defineEventHandler(async (event) => {
     user: z.string().min(1)
   }).parse);
 
-  const durable = event.context.cloudflare?.durable;
-  if (durable) {
+  const cloudflare = isServerRequest(event.req) ? event.req.runtime?.cloudflare : undefined;
+  const durableState = cloudflare?.context;
+  if (isDurableObjectState(durableState)) {
     const user = params.user.trim().toLowerCase();
     const topic = `source:${user}`;
 
-    for (const socket of durable.ctx.getWebSockets()) {
+    for (const socket of durableState.getWebSockets()) {
       const attachment = socket.deserializeAttachment() as { t?: Set<string> } | null;
       if (!attachment?.t?.has(topic)) continue;
 
@@ -65,23 +84,23 @@ export default defineEventHandler(async (event) => {
 
   await ensureTwitchExtension(event);
 
-  const durableFetch = event.context.cloudflare?.durableFetch;
-  if (!durableFetch) {
+  const durableNamespace = cloudflare?.env.$DurableObject;
+  if (!isDurableObjectNamespace(durableNamespace)) {
     throw createError({
       status: StatusCode.SERVICE_UNAVAILABLE,
       message: "Durable Object service unavailable"
     });
   }
 
-  const publishResponse = await durableFetch(
-    new Request(SITE.host + event.url.pathname, {
-      method: "POST",
-      headers: {
-        "content-type": "application/json"
-      },
-      body: JSON.stringify(body)
-    })
-  );
+  // Nitro's WebSocket adapter routes connections to this named instance.
+  const durableObject = durableNamespace.get(durableNamespace.idFromName("server"));
+  const publishResponse = await durableObject.fetch(SITE.host + event.url.pathname, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json"
+    },
+    body: JSON.stringify(body)
+  });
 
   if (!publishResponse.ok) {
     throw createError({
