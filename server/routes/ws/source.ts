@@ -1,4 +1,5 @@
 import type { Peer } from "crossws";
+import { defineWebSocketHandler } from "nitro";
 
 const getUser = (peer: Peer) => new URL(peer.request.url).searchParams.get("user");
 

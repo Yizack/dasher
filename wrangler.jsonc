@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "dasher",
-  "compatibility_date": "2026-09-16",
+  "compatibility_date": "2026-12-23",
   "main": ".output/server/index.mjs",
   "compatibility_flags": ["nodejs_compat"],
   "routes": [

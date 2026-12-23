@@ -1,3 +1,6 @@
+import { defineEventHandler, readValidatedBody } from "nuxt/server";
+import { getValidatedRouterParams } from "~~/server/utils/validate";
+
 export default defineEventHandler(async (event) => {
   const body = await readValidatedBody(event, z.array(
     z.object({

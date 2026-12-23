@@ -1,4 +1,4 @@
-import type { H3Event } from "h3";
+import { type RequestEvent, createError } from "nuxt/server";
 
 export const parseTwitchTime = (value: string) => {
   const match = value.match(
@@ -20,9 +20,9 @@ export const parseTwitchTime = (value: string) => {
   return result.getTime();
 };
 
-export const ensureTwitchExtension = async (event: H3Event) => {
+export const ensureTwitchExtension = async (event: RequestEvent) => {
   const payload = await verifyTwitchExtension(event);
-  const channelId = getHeader(event, "Channel-Id");
+  const channelId = event.req.headers.get("Channel-Id");
 
   if (!payload
     || !channelId

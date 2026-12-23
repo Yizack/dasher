@@ -21,30 +21,32 @@
     "test:types": "vue-tsc -b --noEmit"
   },
   "dependencies": {
-    "@iconify-json/pixelarticons": "^1.2.9",
-    "@nuxt/icon": "^2.5.1",
-    "@nuxt/ui": "^4.11.3",
-    "@nuxthub/core": "^0.10.8",
-    "@nuxtjs/color-mode": "^4.0.1",
+    "@iconify-json/pixelarticons": "^1.2.10",
+    "@nuxt/icon": "^2.6.5",
+    "@nuxt/ui": "^4.13.3",
+    "@nuxthub/core": "^0.10.17",
+    "@nuxtjs/color-mode": "^4.2.0",
     "@twurple/api": "^8.2.0",
     "@twurple/auth-ext": "^8.2.0",
-    "@vueuse/core": "^15.0.0",
-    "nuxt": "^4.5.2",
-    "nuxt-twitch-ext": "0.2.11",
-    "sass-embedded": "^1.105.1",
-    "wavesurfer.js": "^8.0.1",
-    "zod": "^4.6.5"
+    "@vueuse/core": "^15.1.0",
+    "nitro": "3.0.261221-rc",
+    "nuxt": "5.0.0-alpha.0",
+    "nuxt-twitch-ext": "0.3.0",
+    "sass-embedded": "^2.3.0",
+    "vue-router": "^5.7.6",
+    "wavesurfer.js": "^8.1.6",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261002.1",
-    "@types/node": "^26.6.4",
-    "@yizack/eslint-config": "^0.0.6",
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@types/node": "^26.6.12",
+    "@yizack/eslint-config": "^0.0.7",
     "nuxt-ui-colors-no-inline": "^0.0.6",
-    "stylelint": "^17.16.0",
-    "stylelint-config-standard-scss": "^17.0.0",
+    "stylelint": "^18.3.0",
+    "stylelint-config-standard-scss": "^18.0.0",
     "typescript": "^6.0.3",
-    "vue-tsc": "^3.3.11",
-    "wrangler": "^4.146.0"
+    "vue-tsc": "^3.4.4",
+    "wrangler": "^4.177.0"
   },
-  "packageManager": "pnpm@12.8.1"
+  "packageManager": "pnpm@12.30.1"
 }

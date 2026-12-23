@@ -81,7 +81,7 @@ export default defineNuxtConfig({
     typedPages: true
   },
 
-  compatibilityDate: "2026-09-16",
+  compatibilityDate: "2026-12-23",
 
   nitro: {
     prerender: {

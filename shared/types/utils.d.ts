@@ -1,3 +1,7 @@
-export type ExcludeFn<T> = {
-  [K in keyof T as T[K] extends Function ? never : K]: T[K];
-};
+declare global {
+  export type ExcludeFn<T> = {
+    [K in keyof T as T[K] extends Function ? never : K]: T[K];
+  };
+}
+
+export {};

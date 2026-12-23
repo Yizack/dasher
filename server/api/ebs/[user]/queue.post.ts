@@ -1,3 +1,6 @@
+import { createError, defineEventHandler, readValidatedBody } from "nuxt/server";
+import { getValidatedRouterParams } from "~~/server/utils/validate";
+
 export default defineEventHandler(async (event) => {
   const body = await readValidatedBody(event, z.object({
     transaction: z.object({
@@ -13,7 +16,7 @@ export default defineEventHandler(async (event) => {
     })
   }).parse);
 
-  const payload = await verifyTwitchTransaction(event, body.transaction.transactionReceipt);
+  const payload = await verifyTwitchTransaction(body.transaction.transactionReceipt);
   const TOLERANCE_MINUTES = 1;
 
   if (!payload
@@ -56,7 +59,8 @@ export default defineEventHandler(async (event) => {
       }));
     }
 
-    return sendNoContent(event);
+    event.res.status = StatusCode.NO_CONTENT;
+    return null;
   }
 
   await ensureTwitchExtension(event);
@@ -70,7 +74,7 @@ export default defineEventHandler(async (event) => {
   }
 
   const publishResponse = await durableFetch(
-    new Request(SITE.host + event.path, {
+    new Request(SITE.host + event.url.pathname, {
       method: "POST",
       headers: {
         "content-type": "application/json"
@@ -86,7 +90,7 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  setResponseStatus(event, StatusCode.ACCEPTED);
+  event.res.status = StatusCode.ACCEPTED;
 
   return { success: true };
 });
